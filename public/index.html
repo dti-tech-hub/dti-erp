@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DTI ERP - a secure workspace to track projects, payments received and outstanding balances.">
+  <meta name="theme-color" content="#0A1628">
+  <title>DTI ERP · Project &amp; Payment Workspace</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/ledger.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Boot splash -->
+  <div id="splash" class="splash" role="status" aria-label="Loading DTI ERP">
+    <div class="splash-inner">
+      <svg viewBox="0 0 44 44" class="brand-mark splash-mark" aria-hidden="true">
+        <defs>
+          <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+          </linearGradient>
+        </defs>
+        <rect width="44" height="44" rx="13" fill="url(#splashGrad)"/>
+        <path d="M12 29V21M22 29V15M32 29V18.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <circle cx="32" cy="12" r="2.3" fill="#CCFBF1"/>
+      </svg>
+      <span class="splash-name">DTI ERP</span>
+      <span class="splash-loader" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- ============================== LOGIN ============================== -->
+  <main id="loginView" class="login" hidden>
+    <section class="login-brand" aria-label="About DTI ERP">
+      <div class="login-brand-bg" aria-hidden="true"></div>
+      <div class="login-grid" aria-hidden="true"></div>
+
+      <header class="login-brand-top">
+        <div class="brand-lockup">
+          <svg viewBox="0 0 44 44" class="brand-mark" aria-hidden="true">
+            <defs>
+              <linearGradient id="loginLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="13" fill="url(#loginLogoGrad)"/>
+            <path d="M12 29V21M22 29V15M32 29V18.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="12" r="2.3" fill="#CCFBF1"/>
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-name">DTI Technologies</span>
+            <span class="brand-sub">ERP Suite</span>
+          </div>
+        </div>
+        <span class="secure-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Secure portal
+        </span>
+      </header>
+
+      <div class="login-hero">
+        <p class="eyebrow dark"><span></span>Project &amp; payment operations</p>
+        <h1>Every project.<br>Every payment.<br><em>One clear view.</em></h1>
+        <p class="hero-copy">DTI ERP brings your projects, collections and outstanding balances into one calm, organised workspace.</p>
+
+        <div class="snapshot-card" aria-hidden="true">
+          <div class="snap-head">
+            <span class="snap-title"><i></i>Portfolio snapshot</span>
+            <span class="snap-tag">Live overview</span>
+          </div>
+          <div class="snap-metrics">
+            <div>
+              <span class="snap-label">Contract value</span>
+              <strong>₹23,65,000</strong>
+            </div>
+            <div class="snap-metric-right">
+              <span class="snap-label">Collected</span>
+              <strong class="teal">63%</strong>
+            </div>
+          </div>
+          <div class="snap-bar"><span></span></div>
+          <div class="snap-rows">
+            <div class="snap-row">
+              <span class="snap-avatar a1">W</span>
+              <div class="snap-row-text"><strong>Website Redesign</strong><span>Aarav Mehta</span></div>
+              <span class="snap-amount">₹4,50,000</span>
+              <span class="snap-status partial">Partial</span>
+            </div>
+            <div class="snap-row">
+              <span class="snap-avatar a2">M</span>
+              <div class="snap-row-text"><strong>Mobile App</strong><span>Priya Sharma</span></div>
+              <span class="snap-amount">₹8,75,000</span>
+              <span class="snap-status paid">Paid</span>
+            </div>
+            <div class="snap-row">
+              <span class="snap-avatar a3">E</span>
+              <div class="snap-row-text"><strong>ERP Customisation</strong><span>Ananya Iyer</span></div>
+              <span class="snap-amount">₹2,40,000</span>
+              <span class="snap-status unpaid">Unpaid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="login-brand-foot">
+        <span>© 2027 DTI Technologies Pvt. Ltd.</span>
+        <span class="foot-sep" aria-hidden="true"></span>
+        <span>Built for clarity. Secured for business.</span>
+      </footer>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-panel-glow" aria-hidden="true"></div>
+      <div class="login-form-wrap">
+        <div class="mobile-brand">
+          <svg viewBox="0 0 44 44" class="brand-mark" aria-hidden="true">
+            <defs>
+              <linearGradient id="mobileLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="13" fill="url(#mobileLogoGrad)"/>
+            <path d="M12 29V21M22 29V15M32 29V18.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="12" r="2.3" fill="#CCFBF1"/>
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-name">DTI Technologies</span>
+            <span class="brand-sub">ERP Suite</span>
+          </div>
+        </div>
+
+        <div class="login-heading">
+          <p class="eyebrow light"><span></span>Admin sign in</p>
+          <h2>Welcome back</h2>
+          <p>Sign in to manage your projects, payments and balances.</p>
+        </div>
+
+        <div id="loginNotice" class="login-notice" role="status" hidden></div>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="field" id="fieldLoginId">
+            <label for="loginId">Email / Login ID</label>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+              <input id="loginId" name="loginId" type="text" value="dtitechnologiespvtltd" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your login ID" maxlength="120" required aria-describedby="loginIdError">
+            </div>
+            <p class="field-error" id="loginIdError" role="alert"></p>
+          </div>
+
+          <div class="field" id="fieldPassword">
+            <label for="password">Password</label>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="200" required aria-describedby="passwordError">
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" aria-pressed="false">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.1 4.1M6.5 6.8C3.7 8.6 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <p class="field-error" id="passwordError" role="alert"></p>
+          </div>
+
+          <div class="form-row">
+            <label class="check">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+              <span>Keep me signed in</span>
+            </label>
+            <span class="session-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              Protected session
+            </span>
+          </div>
+
+          <div id="loginError" class="form-alert" role="alert" hidden></div>
+
+          <button type="submit" class="btn-signin" id="signInBtn">
+            <span class="btn-label">Sign in to workspace</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <p class="login-help">Access is restricted to authorised DTI administrators.</p>
+      </div>
+      <p class="login-copyright">© 2027 DTI Technologies Pvt. Ltd. <span aria-hidden="true">·</span> ERP Suite v1.0</p>
+    </section>
+  </main>
+
+  <!-- ============================== APP ============================== -->
+  <div id="appView" class="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-head">
+        <a class="brand-lockup sidebar-brand" href="#/overview" aria-label="DTI ERP overview">
+          <svg viewBox="0 0 44 44" class="brand-mark" aria-hidden="true">
+            <defs>
+              <linearGradient id="sideLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="13" fill="url(#sideLogoGrad)"/>
+            <path d="M12 29V21M22 29V15M32 29V18.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="12" r="2.3" fill="#CCFBF1"/>
+          </svg>
+          <div class="brand-copy">
+            <span class="brand-name">DTI ERP</span>
+            <span class="brand-sub">Technologies Pvt. Ltd.</span>
+          </div>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <p class="sidebar-label">Workspace</p>
+        <nav class="nav-list" aria-label="Workspace sections">
+          <a class="nav-item" href="#/overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+            <span class="nav-text">Overview</span>
+          </a>
+          <a class="nav-item" href="#/projects" data-nav="all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2.2h7.8A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-10Z"/></svg>
+            <span class="nav-text">All Projects</span>
+            <span class="nav-badge" id="navCountAll">0</span>
+          </a>
+          <a class="nav-item" href="#/projects/due" data-nav="due">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/></svg>
+            <span class="nav-text">Payment Due</span>
+            <span class="nav-badge warn" id="navCountDue">0</span>
+          </a>
+          <a class="nav-item" href="#/projects/paid" data-nav="paid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.5 2.5 4.9-5.3"/></svg>
+            <span class="nav-text">Paid in Full</span>
+            <span class="nav-badge ok" id="navCountPaid">0</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-insight" id="sidebarInsight"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-user">
+          <span class="avatar avatar-admin" id="sidebarAvatar">DA</span>
+          <div class="sidebar-user-text">
+            <strong id="sidebarUserName">DTI Admin</strong>
+            <span id="sidebarUserLogin">dtitechnologiespvtltd</span>
+          </div>
+          <button class="icon-btn ghost" id="logoutBtn" type="button" aria-label="Sign out" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+    <div class="app-body">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <a class="topbar-brand" href="#/overview" aria-label="DTI ERP overview">
+          <svg viewBox="0 0 44 44" class="brand-mark" aria-hidden="true">
+            <defs>
+              <linearGradient id="topLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="13" fill="url(#topLogoGrad)"/>
+            <path d="M12 29V21M22 29V15M32 29V18.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="32" cy="12" r="2.3" fill="#CCFBF1"/>
+          </svg>
+          <span>DTI ERP</span>
+        </a>
+
+        <label class="topbar-search" for="globalSearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search projects or names…" autocomplete="off" aria-label="Search projects or names">
+          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <span class="search-key" aria-hidden="true">/</span>
+        </label>
+
+        <div class="topbar-right">
+          <div class="date-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+            <span id="topbarDate"></span>
+          </div>
+          <span class="topbar-avatar" id="topbarUser" title="Signed in as DTI Admin">DA</span>
+        </div>
+      </header>
+
+      <main class="content" id="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Modals + toasts -->
+  <div id="modalRoot"></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">DTI ERP needs JavaScript enabled to run. Please enable JavaScript and reload the page.</div>
+  </noscript>
+</body>
+</html>
